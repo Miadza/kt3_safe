@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Уязвимая версия</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container narrow">
+    <a class="back" href="/">← На главную</a>
+    <section class="card danger">
+      <h1>Уязвимая версия</h1>
+      <p>Форма меняет email без CSRF-токена. Любой внешний сайт может отправить POST-запрос от имени пользователя</p>
+
+      <div class="status">Текущий email: <strong><%= email %></strong></div>
+
+      <% if (error) { %>
+        <div class="alert error"><%= error %></div>
+      <% } %>
+
+      <% if (success) { %>
+        <div class="alert success"><%= success %></div>
+      <% } %>
+
+      <form action="/vulnerable/update-email" method="POST" class="form-card">
+        <label for="email">Новый email</label>
+        <input id="email" type="email" name="email" placeholder="new@example.com" required />
+        <button class="button danger" type="submit">Обновить email</button>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

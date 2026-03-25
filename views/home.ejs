@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSRF Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>Демонстрация CSRF</h1>
+      <div class="status">Текущий email пользователя: <strong><%= email %></strong></div>
+    </header>
+
+    <div class="grid two">
+      <section class="card danger">
+        <h2>1. Уязвимая версия</h2>
+        <p>Форма меняет email без CSRF-токена и без проверки источника запроса.</p>
+        <a class="button danger" href="/vulnerable">Открыть /vulnerable</a>
+      </section>
+
+      <section class="card safe">
+        <h2>2. Защищённая версия</h2>
+        <p>Форма использует CSRF-токен и проверку Origin/Referer.</p>
+        <a class="button safe" href="/secure">Открыть /secure</a>
+      </section>
+    </div>
+
+    <section class="card info">
+      <h2>3. Страница атаки</h2>
+      <p>Эта страница автоматически отправляет POST-запрос и показывает, как выглядит CSRF-атака.</p>
+      <a class="button" href="/attack-demo">Открыть /attack-demo</a>
+    </section>
+  </div>
+</body>
+</html>

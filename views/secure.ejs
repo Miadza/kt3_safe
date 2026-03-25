@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Защищённая версия</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container narrow">
+    <a class="back" href="/">← На главную</a>
+    <section class="card safe">
+      <h1>Защищённая версия</h1>
+      <p>Форма использует CSRF-токен и дополнительную проверку заголовков <code>Origin</code> и <code>Referer</code>.</p>
+
+      <div class="status">Текущий email: <strong><%= email %></strong></div>
+
+      <% if (error) { %>
+        <div class="alert error"><%= error %></div>
+      <% } %>
+
+      <% if (success) { %>
+        <div class="alert success"><%= success %></div>
+      <% } %>
+
+      <form action="/secure/update-email" method="POST" class="form-card">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <label for="email">Новый email</label>
+        <input id="email" type="email" name="email" placeholder="new@example.com" required />
+        <button class="button safe" type="submit">Обновить email</button>
+      </form>
+
+    </section>
+  </div>
+</body>
+</html>

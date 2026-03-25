@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSRF Attack Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container narrow">
+    <a class="back" href="/">← На главную</a>
+    <section class="card info">
+      <h1>CSRF-атаки</h1>
+
+      <div class="grid two">
+        <div class="attack-box">
+          <h2>Атака на уязвимую версию</h2>
+          <p>Меняет email на <code>hacker@evil.com</code>.</p>
+          <form action="/vulnerable/update-email" method="POST">
+            <input type="hidden" name="email" value="hacker@evil.com" />
+            <button class="button danger" type="submit">Атаковать /vulnerable</button>
+          </form>
+        </div>
+
+        <div class="attack-box">
+          <h2>Атака на защищённую версию</h2>
+          <p>Пытается изменить email на <code>hacker@evil.com</code>, но без CSRF-токена</p>
+          <form action="/secure/update-email" method="POST">
+            <input type="hidden" name="email" value="hacker@evil.com" />
+            <button class="button safe" type="submit">Атаковать /secure</button>
+          </form>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</body>
+</html>
